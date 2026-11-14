@@ -23,11 +23,11 @@ jobs:
           #- <snapshot version> <ghc version>
           # - nosnapshot 9.14
           - nightly-2026-11-03 9.12.4
-          - 24.11 9.10.3
-          - 23.28 9.8.4
-          - 22.44 9.6.7
-          - 21.25 9.4.8
-          - 20.26 9.2.8
+          - lts-24.11 9.10.3
+          - lts-23.28 9.8.4
+          - lts-22.44 9.6.7
+          - lts-21.25 9.4.8
+          - lts-20.26 9.2.8
     steps:
       - name: Parse lts and ghc versions
         shell: sh
@@ -63,7 +63,7 @@ jobs:
           set -ex
           ghc --version
           stack --version
-          stack test --system-ghc $extraLibDirs $extraIncludeDirsLLVM $extraIncludeDirsFFI --fast --no-terminal --snapshot=lts-$snapshot
+          stack test --system-ghc $extraLibDirs $extraIncludeDirsLLVM $extraIncludeDirsFFI --fast --no-terminal --snapshot=$snapshot
       - name: Check for Source Changes
         shell: bash
         run: |
