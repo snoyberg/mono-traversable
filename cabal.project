@@ -11,3 +11,6 @@ tests: True
 constraints:
     crypton <2.1
   , ram < 0
+
+-- https://github.com/yesodweb/persistent/pull/1644
+allow-newer: persistent:template-haskell
