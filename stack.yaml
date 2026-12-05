@@ -8,3 +8,19 @@ packages:
 - classy-prelude-conduit
 - classy-prelude-yesod
 - mutable-containers
+
+allow-newer: True
+
+# bump transformers
+# bump core libs to match transformers
+# bump persistent to fix a dep issue with imports
+# bump text to fix Cabal-Syntax
+extra-deps:
+- transformers-0.6.3.0
+- Cabal-syntax-3.10.3.0
+- Cabal-3.10.3.0
+- exceptions-0.10.12
+- mtl-2.3.2
+- parsec-3.1.18.0
+- persistent-2.14.4.2
+- text-2.0.2
