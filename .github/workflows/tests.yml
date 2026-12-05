@@ -59,7 +59,7 @@ jobs:
           set -ex
           ghc --version
           stack --version
-          stack test --system-ghc $extraLibDirs $extraIncludeDirsLLVM $extraIncludeDirsFFI --fast --no-terminal --snapshot=$snapshot --compiler=$ghcVersion
+          stack test --system-ghc $extraLibDirs $extraIncludeDirsLLVM $extraIncludeDirsFFI --fast --no-terminal --snapshot=$snapshot --compiler=ghc-$ghcVersion
       - name: Check for Source Changes
         shell: bash
         run: |
