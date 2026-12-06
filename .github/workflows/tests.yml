@@ -99,7 +99,7 @@ jobs:
         id: setup-haskell-cabal
         run: |
           nix-env -iA cabal-install -f '<nixpkgs>'
-            & nix-env -iA haskell.compiler.ghc${{ matrix.ghc }} -f '<nixpkgs>'
+          nix-env -iA haskell.compiler.ghc${{ matrix.ghc }} -f '<nixpkgs>'
       - name: "Cabal: Update cabal package database, generate build plan"
         run: |
           cabal update
