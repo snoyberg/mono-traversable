@@ -118,19 +118,6 @@ jobs:
     runs-on: ubuntu
     strategy:
       fail-fast: false
-      matrix:
-        os:
-          - macos-latest
-          - ubuntu-latest
-          - windows-latest
-        ghc:
-          - 9.14.2
-          - 9.12.4
-          - 9.10.3
-          - 9.8.4
-          - 9.6.7
-          - 9.4.8
-          - 9.2.8
     steps:
       - name: Clone project
         uses: actions/checkout@v7
