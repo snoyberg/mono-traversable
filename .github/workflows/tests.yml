@@ -98,8 +98,8 @@ jobs:
       - name: Setup Haskell
         id: setup-haskell-cabal
         run: |
-          nix-env -iA nixpkgs.cabal-install
-            & nix-env -iA nixpkgs.haskell.compiler.ghc${{ matrix.ghc }}
+          nix-env -iA cabal-install -f '<nixpkgs>'
+            & nix-env -iA haskell.compiler.ghc${{ matrix.ghc }} -f '<nixpkgs>'
       - name: "Cabal: Update cabal package database, generate build plan"
         run: |
           cabal update
@@ -126,7 +126,7 @@ jobs:
       - name: Setup hlint
         id: setup-hlint
         run: |
-          nix-env -iA nixpkgs.hlint
+          nix-env -iA hlint -f '<nixpkgs>'
       - name: Run hlint
         run: |
           hlint . -j
