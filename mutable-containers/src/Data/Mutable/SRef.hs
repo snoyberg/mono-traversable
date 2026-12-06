@@ -39,7 +39,7 @@ instance Storable a => MutableRef (SRef s a) where
         fptr <- mallocForeignPtr
         withForeignPtr fptr $ flip poke x
         return $! SRef fptr
-    {-# INLINE newRef#-}
+    {-# INLINE newRef #-}
 
     readRef (SRef fptr) = unsafePrimToPrim $ withForeignPtr fptr peek
     {-# INLINE readRef #-}

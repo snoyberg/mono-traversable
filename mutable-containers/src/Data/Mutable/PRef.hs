@@ -1,4 +1,3 @@
-{-# LANGUAGE MagicHash    #-}
 {-# LANGUAGE TypeFamilies #-}
 -- | Use @ByteArray@s containing one element for mutable references.
 --

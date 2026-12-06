@@ -11,7 +11,6 @@ module Data.Mutable.URef
     , MutableRef (..)
     ) where
 
-import           Control.Monad               (liftM)
 import           Data.Mutable.Class
 import qualified Data.Vector.Generic.Mutable as V
 import qualified Data.Vector.Unboxed.Mutable as VU
@@ -35,8 +34,8 @@ instance MutableContainer (URef s a) where
 instance VU.Unbox a => MutableRef (URef s a) where
     type RefElement (URef s a) = a
 
-    newRef = liftM URef . V.replicate 1
-    {-# INLINE newRef#-}
+    newRef = fmap URef . V.replicate 1
+    {-# INLINE newRef #-}
 
     readRef (URef v) = V.unsafeRead v 0
     {-# INLINE readRef #-}

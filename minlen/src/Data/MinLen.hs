@@ -5,7 +5,6 @@
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 {-# LANGUAGE DeriveDataTypeable #-}
-{-# LANGUAGE DeriveFunctor #-}
 {-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE FlexibleInstances #-}
 {-# LANGUAGE ScopedTypeVariables #-}
@@ -184,7 +183,7 @@ instance SemiSequence seq => SemiSequence (MinLen nat seq) where
     reverse       = unsafeMap reverse
     find f        = find f . unMinLen
     cons x        = unsafeMap $ cons x
-    snoc xs x     = unsafeMap (flip snoc x) xs
+    snoc xs x     = unsafeMap (`snoc` x) xs
     sortBy f      = unsafeMap $ sortBy f
 
 instance MonoPointed mono => MonoPointed (MinLen Zero mono) where

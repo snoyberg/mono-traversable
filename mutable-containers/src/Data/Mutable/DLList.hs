@@ -29,8 +29,8 @@ instance MutableContainer (DLList s a) where
 instance MutableCollection (DLList s a) where
     type CollElement (DLList s a) = a
     newColl = do
-        x <- newRef $! Nothing
-        y <- newRef $! Nothing
+        x <- newRef Nothing
+        y <- newRef Nothing
         return $! DLList x y
     {-# INLINE newColl #-}
 instance MutablePopFront (DLList s a) where
@@ -42,11 +42,11 @@ instance MutablePopFront (DLList s a) where
                 mnext <- readRef nextRef
                 case mnext of
                     Nothing -> do
-                        writeRef frontRef $! Nothing
-                        writeRef backRef $! Nothing
+                        writeRef frontRef Nothing
+                        writeRef backRef Nothing
                     Just next@(Node _ prevRef _) -> do
-                        writeRef prevRef $! Nothing
-                        writeRef frontRef $! Just next
+                        writeRef prevRef Nothing
+                        writeRef frontRef (Just next)
                 return $ Just val
     {-# INLINE popFront #-}
 instance MutablePopBack (DLList s a) where
@@ -58,10 +58,10 @@ instance MutablePopBack (DLList s a) where
                 mprev <- readRef prevRef
                 case mprev of
                     Nothing -> do
-                        writeRef frontRef $! Nothing
-                        writeRef backRef $! Nothing
+                        writeRef frontRef Nothing
+                        writeRef backRef Nothing
                     Just prev@(Node _ _ nextRef) -> do
-                        writeRef nextRef $! Nothing
+                        writeRef nextRef Nothing
                         writeRef backRef (Just prev)
                 return $ Just val
     {-# INLINE popBack #-}
@@ -70,13 +70,13 @@ instance MutablePushFront (DLList s a) where
         mfront <- readRef frontRef
         case mfront of
             Nothing -> do
-                prevRef <- newRef $! Nothing
-                nextRef <- newRef $! Nothing
+                prevRef <- newRef Nothing
+                nextRef <- newRef Nothing
                 let node = Just $ Node val prevRef nextRef
                 writeRef frontRef node
                 writeRef backRef node
             Just front@(Node _ prevRef _) -> do
-                prevRefNew <- newRef $! Nothing
+                prevRefNew <- newRef Nothing
                 nextRef <- newRef $ Just front
                 let node = Just $ Node val prevRefNew nextRef
                 writeRef prevRef node
@@ -87,14 +87,14 @@ instance MutablePushBack (DLList s a) where
         mback <- readRef backRef
         case mback of
             Nothing -> do
-                prevRef <- newRef $! Nothing
-                nextRef <- newRef $! Nothing
+                prevRef <- newRef Nothing
+                nextRef <- newRef Nothing
                 let node = Just $! Node val prevRef nextRef
                 writeRef frontRef $! node
                 writeRef backRef $! node
             Just back@(Node _ _ nextRef) -> do
-                nextRefNew <- newRef $! Nothing
-                prevRef <- newRef $! Just back
+                nextRefNew <- newRef Nothing
+                prevRef <- newRef (Just back)
                 let node = Just $! Node val prevRef nextRefNew
                 writeRef nextRef $! node
                 writeRef backRef $! node

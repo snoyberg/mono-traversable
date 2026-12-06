@@ -11,7 +11,6 @@ module Data.Mutable.Deque
     ) where
 
 import           Control.Exception            (assert)
-import           Control.Monad                (liftM)
 import           Data.Mutable.Class
 import qualified Data.Vector.Generic.Mutable  as V
 import qualified Data.Vector.Mutable          as B
@@ -66,7 +65,7 @@ instance V.MVector v a => MutableCollection (Deque v s a) where
     type CollElement (Deque v s a) = a
     newColl = do
         v <- V.new baseSize
-        liftM Deque $ newRef (DequeState v 0 0)
+        Deque <$> newRef (DequeState v 0 0)
       where
         baseSize = 32
     {-# INLINE newColl #-}
@@ -82,7 +81,7 @@ instance V.MVector v a => MutablePopFront (Deque v s a) where
                         | start' >= V.length v = 0
                         | otherwise = start'
                 writeRef var $! DequeState v start'' (size - 1)
-                return $! Just x
+                return (Just x)
     {-# INLINE popFront #-}
 instance V.MVector v a => MutablePopBack (Deque v s a) where
     popBack (Deque var) = do
@@ -97,7 +96,7 @@ instance V.MVector v a => MutablePopBack (Deque v s a) where
                         | otherwise = end
                 x <- V.unsafeRead v end'
                 writeRef var $! DequeState v start size'
-                return $! Just x
+                return (Just x)
     {-# INLINE popBack #-}
 instance V.MVector v a => MutablePushFront (Deque v s a) where
     pushFront (Deque var) x = do

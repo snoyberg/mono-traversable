@@ -11,7 +11,6 @@ module Data.Mutable.BRef
     , MutableRef (..)
     ) where
 
-import           Control.Monad               (liftM)
 import           Data.MonoTraversable        (Element)
 import           Data.Mutable.Class
 import           Data.Sequences              (IsSequence)
@@ -37,8 +36,8 @@ instance MutableContainer (BRef s a) where
 instance MutableRef (BRef s a) where
     type RefElement (BRef s a) = a
 
-    newRef = liftM BRef . V.replicate 1
-    {-# INLINE newRef#-}
+    newRef = fmap BRef . V.replicate 1
+    {-# INLINE newRef #-}
 
     readRef (BRef v) = V.unsafeRead v 0
     {-# INLINE readRef #-}
