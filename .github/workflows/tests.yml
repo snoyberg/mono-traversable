@@ -82,22 +82,24 @@ jobs:
           - ubuntu-latest
           - windows-latest
         ghc:
-          - 9.14.2
-          - 9.12.4
-          - 9.10.3
-          - 9.8.4
-          - 9.6.7
-          - 9.4.8
-          - 9.2.8
+          - 9142
+          - 9124
+          - 9103
+          - 984
+          - 967
+          - 948
+          - 928
     steps:
       - name: Clone project
         uses: actions/checkout@v7
+      - uses: cachix/install-nix-action@v32
+        with:
+          nix_path: nixpkgs=channel:26.11
       - name: Setup Haskell
         id: setup-haskell-cabal
-        uses: haskell-actions/setup@v2.7
-        with:
-          ghc-version: ${{ matrix.ghc }}
-          cabal-version: "latest"
+        run: |
+          nix-env -iA nixpkgs.cabal-install
+            & nix-env -iA nixpkgs.haskell.compiler.ghc${{ matrix.ghc }}
       - name: "Cabal: Update cabal package database, generate build plan"
         run: |
           cabal update
@@ -121,25 +123,10 @@ jobs:
     steps:
       - name: Clone project
         uses: actions/checkout@v7
-      - name: Setup Haskell
-        id: setup-haskell-cabal
-        uses: haskell-actions/setup@v2.7
-        with:
-          ghc-version: 9.12.4
-          cabal-version: "latest"
-      - name: "Cabal: Update cabal package database"
+      - name: Setup hlint
+        id: setup-hlint
         run: |
-          cabal update
-          cabal install hlint --dry-run
-      - name: Use Cache
-        uses: actions/cache@v6
-        with:
-          key: ghc-9.12.4-hlint_${{ hashFiles('**/plan.json') }}
-          restore-keys: ghc-9.12.4-
-          path: |
-            ${{ steps.setup-haskell-cabal.outputs.cabal-store }}
-            dist-newstyle
-      - name: Build and run tests
+          nix-env -iA nixpkgs.hlint
+      - name: Run hlint
         run: |
-          cabal install hlint
           hlint . -j
