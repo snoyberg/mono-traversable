@@ -1,0 +1,93 @@
+# HLint configuration file
+# https://github.com/ndmitchell/hlint
+##########################
+
+# This file contains a template configuration file, which is typically
+# placed as .hlint.yaml in the root of your project
+
+
+# Warnings currently triggered by your code
+- ignore: {name: "Collapse lambdas"} # 4 hints
+- ignore: {name: "Eta reduce"} # 5 hints
+- ignore: {name: "Move brackets to avoid $"} # 1 hint
+- ignore: {name: "Redundant bracket"} # 6 hints
+- ignore: {name: "Redundant flip"} # 1 hint
+- ignore: {name: "Redundant fmap"} # 1 hint
+- ignore: {name: "Replace case with maybe"} # 2 hints
+- ignore: {name: "Unused LANGUAGE pragma"} # 4 hints
+- ignore: {name: "Use (,,)"} # 1 hint
+- ignore: {name: "Use drop"} # 1 hint
+- ignore: {name: "Use fmap"} # 3 hints
+- ignore: {name: "Use forM_"} # 1 hint
+- ignore: {name: "Use fromMaybe"} # 3 hints
+- ignore: {name: "Use group"} # 1 hint
+- ignore: {name: "Use infix"} # 2 hints
+- ignore: {name: "Use isNothing"} # 2 hints
+- ignore: {name: "Use newtype instead of data"} # 2 hints
+- ignore: {name: "Use null"} # 1 hint
+- ignore: {name: "Use take"} # 2 hints
+- ignore: {name: "Use zip"} # 1 hint
+
+- arguments: [-XCPP]
+
+# Specify additional command line arguments
+#
+# - arguments: [--color, --cpp-simple, -XQuasiQuotes]
+
+
+# Control which extensions/flags/modules/functions can be used
+#
+# - extensions:
+#   - default: false # all extension are banned by default
+#   - name: [PatternGuards, ViewPatterns] # only these listed extensions can be used
+#   - {name: CPP, within: CrossPlatform} # CPP can only be used in a given module
+#
+# - flags:
+#   - {name: -w, within: []} # -w is allowed nowhere
+#
+# - modules:
+#   - {name: [Data.Set, Data.HashSet], as: Set} # if you import Data.Set qualified, it must be as 'Set'
+#   - {name: Control.Arrow, within: []} # Certain modules are banned entirely
+#
+# - functions:
+#   - {name: unsafePerformIO, within: []} # unsafePerformIO can only appear in no modules
+
+
+# Add custom hints for this project
+#
+# Will suggest replacing "wibbleMany [myvar]" with "wibbleOne myvar"
+# - error: {lhs: "wibbleMany [x]", rhs: wibbleOne x}
+
+# The hints are named by the string they display in warning messages.
+# For example, if you see a warning starting like
+#
+# Main.hs:116:51: Warning: Redundant ==
+#
+# You can refer to that hint with `{name: Redundant ==}` (see below).
+
+# Turn on hints that are off by default
+#
+# Ban "module X(module X) where", to require a real export list
+# - warn: {name: Use explicit module export list}
+#
+# Replace a $ b $ c with a . b $ c
+# - group: {name: dollar, enabled: true}
+#
+# Generalise map to fmap, ++ to <>
+# - group: {name: generalise, enabled: true}
+#
+# Warn on use of partial functions
+# - group: {name: partial, enabled: true}
+
+
+# Ignore some builtin hints
+# - ignore: {name: Use let}
+# - ignore: {name: Use const, within: SpecialModule} # Only within certain modules
+
+
+# Define some custom infix operators
+# - fixity: infixr 3 ~^#^~
+
+
+# To generate a suitable file for HLint do:
+# $ hlint --default > .hlint.yaml
