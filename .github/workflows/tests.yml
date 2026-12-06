@@ -115,7 +115,7 @@ jobs:
           cabal test --enable-tests --minimize-conflict-set -O0 all
   hlint:
     name: hlint
-    runs-on: ubuntu
+    runs-on: ubuntu-latest
     strategy:
       fail-fast: false
     steps:
