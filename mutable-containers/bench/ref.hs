@@ -9,7 +9,7 @@ test :: (MCState c ~ PrimState IO, RefElement c ~ Int, MutableRef c)
      -> (c -> c)
      -> Benchmark
 test name forceType = bench name $ whnfIO $ do
-    ref <- fmap forceType $ newRef (5 :: Int)
+    ref <- forceType <$> newRef (5 :: Int)
     replicateM_ 500 $ do
         modifyRef' ref (+ 1)
         modifyRef' ref (subtract 1)

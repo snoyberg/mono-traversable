@@ -3,7 +3,6 @@
 {-# LANGUAGE TypeOperators #-}
 module Data.IOData where
 
-import           Control.Monad                 (liftM)
 import           Control.Monad.IO.Class
 import qualified Data.ByteString               as ByteString
 import qualified Data.ByteString.Char8         as ByteString8
@@ -47,14 +46,14 @@ instance IOData ByteString.ByteString where
 instance IOData LByteString.ByteString where
     readFile = liftIO . LByteString.readFile
     writeFile fp = liftIO . LByteString.writeFile fp
-    getLine = liftM LByteString.fromStrict (liftIO ByteString8.getLine)
+    getLine = Prelude.fmap LByteString.fromStrict (liftIO ByteString8.getLine)
     hGetContents = liftIO . LByteString.hGetContents
-    hGetLine = liftM LByteString.fromStrict . liftIO . ByteString8.hGetLine
+    hGetLine = Prelude.fmap LByteString.fromStrict . liftIO . ByteString8.hGetLine
     hPut h = liftIO . LByteString.hPut h
     hPutStrLn h lbs = liftIO $ do
         LByteString.hPutStr h lbs
         ByteString8.hPutStrLn h ByteString.empty
-    hGetChunk = liftM LByteString.fromStrict . hGetChunk
+    hGetChunk = Prelude.fmap LByteString.fromStrict . hGetChunk
 instance IOData Text.Text where
     readFile = liftIO . Text.readFile
     writeFile fp = liftIO . Text.writeFile fp
@@ -72,7 +71,7 @@ instance IOData LText.Text where
     hGetLine = liftIO . LText.hGetLine
     hPut h = liftIO . LText.hPutStr h
     hPutStrLn h = liftIO . LText.hPutStrLn h
-    hGetChunk = liftM LText.fromStrict . hGetChunk
+    hGetChunk = Prelude.fmap LText.fromStrict . hGetChunk
 instance (Char ~ c) => IOData [c] where
     readFile = liftIO . Prelude.readFile
     writeFile fp = liftIO . Prelude.writeFile fp
@@ -81,4 +80,4 @@ instance (Char ~ c) => IOData [c] where
     hGetLine = liftIO . System.IO.hGetLine
     hPut h = liftIO . System.IO.hPutStr h
     hPutStrLn h = liftIO . System.IO.hPutStrLn h
-    hGetChunk = liftM Text.unpack . hGetChunk
+    hGetChunk = Prelude.fmap Text.unpack . hGetChunk

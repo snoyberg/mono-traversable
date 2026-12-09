@@ -217,5 +217,5 @@ foldM = ofoldM
 -- | Synonym for 'osequence_'
 --
 -- @since 1.0.0
-sequence_ :: (Applicative m, MonoFoldable mono, Element mono ~ (m ())) => mono -> m ()
+sequence_ :: (Applicative m, MonoFoldable mono, Element mono ~ m ()) => mono -> m ()
 sequence_ = osequence_

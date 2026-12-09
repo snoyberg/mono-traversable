@@ -1,7 +1,6 @@
 {-# LANGUAGE CPP #-}
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE FlexibleContexts, FlexibleInstances #-}
-{-# LANGUAGE DefaultSignatures #-}
 {-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE StandaloneDeriving #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
@@ -79,7 +78,7 @@ instance SemiSequence seq => SemiSequence (NonNull seq) where
     reverse       = unsafeMap reverse
     find f        = find f . toNullable
     cons x        = unsafeMap $ cons x
-    snoc xs x     = unsafeMap (flip snoc x) xs
+    snoc xs x     = unsafeMap (`snoc` x) xs
     sortBy f      = unsafeMap $ sortBy f
 
 -- | This function is unsafe, and must not be exposed from this module.

@@ -1,5 +1,6 @@
 {-# LANGUAGE TypeFamilies #-}
 {-# LANGUAGE FlexibleContexts #-}
+{-# LANGUAGE LambdaCase #-}
 {-# LANGUAGE TypeOperators #-}
 
 import Control.Monad             (forM_)
@@ -83,7 +84,7 @@ spec = do
                         actual `shouldBe` expected
                         case actual of
                             Just _ -> drain
-                            Nothing -> return $! ()
+                            Nothing -> return ()
                 drain
         let test name forceType = describe name $ do
                 prop "arbitrary actions" $ runActions forceType
@@ -99,13 +100,13 @@ spec = do
         test "BRef Vector" (id :: BRef (PrimState IO) (Vector Int) -> BRef (PrimState IO) (Vector Int))
     describe "Ref" $ do
         let test name forceType atomic atomic' = prop name $ \start actions -> do
-                base <- fmap asIORef $ newRef start
-                tested <- fmap forceType $ newRef start
+                base <- asIORef <$> newRef start
+                tested <- forceType <$> newRef start
                 let check = do
                         expected <- readRef base
                         actual <- readRef tested
                         expected `shouldBe` actual
-                forM_ (actions :: [RefAction]) $ \action -> case action of
+                forM_ (actions :: [RefAction]) $ \case
                     WriteRef i -> do
                         writeRef base i
                         writeRef tested i
